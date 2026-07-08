@@ -14,9 +14,11 @@ env/
 # Environment files
 .env
 
-# Reports and logs
-reports/
-logs/
+# Reports and logs (allow .gitkeep)
+reports/*
+!reports/.gitkeep
+logs/*
+!logs/.gitkeep
 
 # IDE
 .vscode/

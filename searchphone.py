@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 import sys
 import time
 import argparse
@@ -16,21 +18,25 @@ from modules.config import load_config
 from modules.logger import setup_logging, get_logger
 
 
+__version__ = "1.0.0"
+
+
 def parse_args():
     parser = argparse.ArgumentParser(
         description="SearchPhone — OSINT Telephone Search Tool",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
             "Ejemplos:\n"
-            "  python searchphone.py -n +521234567890\n"
-            "  python searchphone.py -n +34600123456 --no-pdf\n"
-            "  python searchphone.py --verbose\n"
+            "  searchphone.py -n +521234567890\n"
+            "  searchphone.py -n +34600123456 --no-pdf\n"
+            "  searchphone.py --verbose\n"
         ),
     )
     parser.add_argument("-n", "--number", help="Numero telefonico con codigo de pais (ej. +521234567890)")
     parser.add_argument("--no-pdf", action="store_true", help="Omitir generacion de PDF")
     parser.add_argument("--no-json", action="store_true", help="Omitir generacion de JSON")
     parser.add_argument("--verbose", action="store_true", help="Modo verbose (logs detallados)")
+    parser.add_argument("-V", "--version", action="store_true", help="Mostrar version y salir")
     return parser.parse_args()
 
 
@@ -170,9 +176,13 @@ def interactive_mode(no_json=False, no_pdf=False):
 def main():
     args = parse_args()
 
+    if args.version:
+        print(f"SearchPhone_Kant v{__version__}")
+        sys.exit(0)
+
     setup_logging(verbose=args.verbose)
     logger = get_logger()
-    logger.info("=== SearchPhone iniciado ===")
+    logger.info("=== SearchPhone_Kant v%s iniciado ===", __version__)
 
     load_config()
 
